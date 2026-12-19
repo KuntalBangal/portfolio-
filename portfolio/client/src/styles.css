@@ -1,0 +1,656 @@
+/* Tokens and sizes come from the Figma frames (Desktop 1440, Tablet 834, Mobile 390). */
+:root,
+:root[data-theme='dark'] {
+  --bg: #111210;
+  --bg-glow: #342b23;
+  --surface: #1c1c18;
+  --line: #4e4a41;
+  --text: #f5efe0;
+  --muted: #c6beb0;
+  --accent: #f1cc85;
+  --solid: #f1cc85;
+  --on-solid: #242017;
+  --portrait-line: #8d7460;
+  --portrait-border: rgb(15, 13, 13);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f0e5;
+  --bg-glow: #d9c0a1;
+  --surface: #fffaf0;
+  --line: #c9bbab;
+  --text: #27241e;
+  --muted: #62574a;
+  --accent: #78361d;
+  --solid: #29241e;
+  --on-solid: #fff8e9;
+  --portrait-line: #9b7758;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.6 Inter, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.loading {
+  padding: 40px;
+}
+
+.mono {
+  font: 500 9px/13px 'IBM Plex Mono', monospace;
+  letter-spacing: .72px;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* At least the height of the Figma frame, and always fills the screen. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: max(880px, 100vh);
+}
+
+.shell {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.hero>.shell {
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.canvas {
+  position: relative;
+  max-width: 1440px;
+  height: 880px;
+  margin: 0 auto;
+}
+
+.design-image {
+  display: block;
+}
+
+.design-image picture {
+  display: contents;
+}
+
+.design-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.design-image.is-missing img {
+  visibility: hidden;
+}
+
+.photo,
+.ring {
+  position: absolute;
+}
+
+.photo {
+  inset: 0;
+}
+
+.photo img {
+  object-fit: contain;
+}
+
+.ring-outer {
+  left: 720px;
+  top: -237.6px;
+  width: 1190px;
+  height: 1190px;
+}
+
+.ring-inner {
+  left: 803.3px;
+  top: -154.3px;
+  width: 1023.4px;
+  height: 1023.4px;
+}
+
+.ring.is-missing {
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  border-radius: 50%;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  flex: 1 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 32px;
+  border-radius: 100px;
+  background: var(--solid);
+  color: var(--on-solid);
+  font: 500 11px 'IBM Plex Mono', monospace;
+  letter-spacing: -.44px;
+}
+
+.brand-name {
+  font: 500 10px/14px 'IBM Plex Mono', monospace;
+  letter-spacing: .8px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+}
+
+.links {
+  gap: 30px;
+  padding: 13px 20px;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.links a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.appearance {
+  flex: 1 0 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.themes {
+  padding: 3px;
+}
+
+.themes button {
+  border: 0;
+  border-radius: 100px;
+  background: none;
+  color: var(--muted);
+  padding: 6px 7px;
+  font-size: 15px;
+  line-height: 17px;
+  cursor: pointer;
+}
+
+.themes button[aria-pressed='true'] {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 68px 0 48px;
+}
+
+.intro-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font: 500 11px/15px 'IBM Plex Mono', monospace;
+  letter-spacing: .88px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 23px;
+  height: 1px;
+  background: var(--accent);
+}
+
+h1,
+blockquote {
+  font-family: Lora, Georgia, serif;
+  font-weight: 400;
+}
+
+h1 {
+  width: 100%;
+  font-size: 80px;
+  line-height: 104px;
+  letter-spacing: -6.3px;
+  overflow-wrap: anywhere;
+}
+
+h1 span,
+h1 em {
+  display: block;
+}
+
+h1 em {
+  color: var(--accent);
+}
+
+.bio {
+  width: 420px;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 27px;
+}
+
+.button {
+  display: inline-flex;
+  gap: 8px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--solid);
+  color: var(--on-solid);
+  padding: 13px 18px;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button span {
+  font-weight: 400;
+}
+
+.portrait {
+  width: 458px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  border: 3px solid var(--portrait-border);
+  border-radius: 16px;
+}
+
+.portrait-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait-photo img {
+  position: absolute;
+  max-width: none;
+  width: 182.8%;
+  height: 194.7%;
+  left: -40.82%;
+  top: -24.22%;
+}
+
+.portrait-photo.is-missing {
+  background: linear-gradient(145deg, var(--surface), var(--bg-glow));
+}
+
+.portrait-photo.is-missing::after {
+  content: 'Your portrait';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.portrait figcaption {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.quote-row {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 35px;
+}
+
+.quote-card {
+  width: 620px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 17px 28px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.quote-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quote-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.quote-dot.is-missing {
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: 26px;
+  line-height: 33px;
+}
+
+.quote-card figcaption {
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media (max-width: 1199px) {
+  .hero {
+    min-height: max(850px, 100vh);
+  }
+
+  .shell {
+    padding: 0 34px;
+  }
+
+  .canvas {
+    height: 850px;
+  }
+
+  /* The tablet and mobile frames use gradients in place of the globe photo. */
+  .photo {
+    display: none;
+  }
+
+  .backdrop {
+    background:
+      linear-gradient(109.54deg, color-mix(in srgb, var(--bg) 63%, transparent), color-mix(in srgb, var(--bg) 10%, transparent) 43.75%, transparent 78.125%),
+      linear-gradient(109.54deg, var(--bg) 35.938%, var(--bg-glow) 78.125%);
+  }
+
+  .ring-outer {
+    left: 417px;
+    top: -229.5px;
+    width: 790px;
+    height: 790px;
+  }
+
+  .ring-inner {
+    left: 472.3px;
+    top: -174.2px;
+    width: 679.4px;
+    height: 679.4px;
+  }
+
+  .links {
+    gap: 20px;
+  }
+
+  .intro {
+    gap: 27px;
+    padding: 61px 0 42px;
+  }
+
+  h1 {
+    font-size: clamp(54px, 7.8vw, 65px);
+    line-height: 1.016;
+    letter-spacing: -.06em;
+  }
+
+  .bio {
+    width: 100%;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .portrait {
+    width: min(320px, 44%);
+    padding: 31px 0;
+  }
+
+  .portrait-frame {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0;
+    border: 4px solid var(--portrait-border);
+  }
+
+  .portrait-photo img {
+    width: 190%;
+    height: 190%;
+    left: -44.39%;
+    top: -22.12%;
+  }
+
+  .quote-row {
+    padding-bottom: 30px;
+  }
+
+  .quote-card {
+    width: 570px;
+  }
+
+  blockquote {
+    font-size: 23px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 699px) {
+  .hero {
+    min-height: max(844px, 100vh);
+  }
+
+  .shell {
+    padding: 0 20px;
+  }
+
+  .hero>.shell {
+    padding-top: 18px;
+    padding-bottom: 20px;
+  }
+
+  .backdrop {
+    background:
+      linear-gradient(99.49deg, color-mix(in srgb, var(--bg) 63%, transparent), color-mix(in srgb, var(--bg) 10%, transparent) 43.75%, transparent 78.125%),
+      linear-gradient(99.49deg, var(--bg) 35.938%, var(--bg-glow) 78.125%);
+  }
+
+  .canvas {
+    height: 844px;
+  }
+
+  .ring-outer {
+    left: 109.2px;
+    top: 253.2px;
+    width: 490px;
+    height: 490px;
+  }
+
+  .ring-inner {
+    left: 143.5px;
+    top: 287.5px;
+    width: 421.4px;
+    height: 421.4px;
+  }
+
+  .brand,
+  .appearance {
+    flex: none;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .monogram {
+    width: 26px;
+    height: 27px;
+    font-size: 10px;
+    letter-spacing: -.4px;
+  }
+
+  .links {
+    gap: 12px;
+    padding: 10px;
+    font-size: 11px;
+    line-height: 13px;
+  }
+
+  .themes button {
+    padding: 5px;
+    font-size: 13px;
+    line-height: 14px;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 29px;
+    padding: 40px 0 25px;
+  }
+
+  .intro-text {
+    gap: 15px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    line-height: 13px;
+    letter-spacing: .72px;
+  }
+
+  h1 {
+    font-size: 53px;
+    line-height: 55px;
+    letter-spacing: -3.18px;
+  }
+
+  .bio {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .button {
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+
+  .portrait {
+    width: 100%;
+    padding: 0;
+  }
+
+  .portrait-frame {
+    width: 247px;
+    border-radius: 50%;
+    border: 4px solid var(--portrait-border);
+  }
+
+  .portrait-photo img {
+    width: 107.92%;
+    height: 107.92%;
+    left: -3.61%;
+    top: -3.96%;
+  }
+
+  .portrait figcaption,
+  .quote-card figcaption,
+  .hero-footer {
+    font-size: 8px;
+    line-height: 12px;
+    letter-spacing: .64px;
+  }
+
+  .quote-row {
+    padding-bottom: 20px;
+  }
+
+  .quote-card {
+    width: 100%;
+    gap: 7px;
+    padding: 13px 16px;
+    border-radius: 12px;
+  }
+
+  blockquote {
+    font-size: 19px;
+    line-height: 25px;
+  }
+
+  .hero-footer {
+    padding-top: 10px;
+  }
+}

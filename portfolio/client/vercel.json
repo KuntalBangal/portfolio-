@@ -1,6 +1,11 @@
 
+
 {
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://portfolio-production-0ff9919a.up.railway.app/api/$1"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

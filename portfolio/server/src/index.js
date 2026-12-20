@@ -17,4 +17,8 @@ const app = createApp({
   secret: SESSION_SECRET || undefined,
   trustProxy: Number(TRUST_PROXY),
 });
-app.listen(PORT, () => console.log(`API listening on http://localhost:${PORT}`));
+const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`API running on port ${PORT}`);
+});

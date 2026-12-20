@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { createProjectsRouter } from './projects.js';
+import cors from 'cors';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -11,6 +12,14 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 // Without `db` only the hero endpoints run.
 export function createApp(options = {}) {
   const app = express();
+    app.use(cors({
+    origin: [
+      'https://portfolio-olive-phi-16.vercel.app'
+    ],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
+  }));
   app.set('trust proxy', options.trustProxy ?? 0);
   app.use(helmet({
     contentSecurityPolicy: {

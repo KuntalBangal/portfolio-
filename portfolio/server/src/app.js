@@ -1,10 +1,11 @@
 import express from 'express';
 import helmet from 'helmet';
+import cors from 'cors';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { createProjectsRouter } from './projects.js';
-import cors from 'cors';
+
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -23,12 +24,16 @@ export function createApp(options = {}) {
   app.set('trust proxy', options.trustProxy ?? 0);
   app.use(helmet({
     contentSecurityPolicy: {
-      directives: {
-        'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        'font-src': ["'self'", 'https://fonts.gstatic.com'],
-        'img-src': ["'self'", 'data:', 'https:'], // project images may be linked from other sites
-        'upgrade-insecure-requests': null,
-      },
+     directives: {
+    'connect-src': [
+      "'self'",
+      'https://portfolio-production-0ff9919a.up.railway.app'
+    ],
+    'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+    'font-src': ["'self'", 'https://fonts.gstatic.com'],
+    'img-src': ["'self'", 'data:', 'https:'],
+    'upgrade-insecure-requests': null,
+    },
     },
   }));
 

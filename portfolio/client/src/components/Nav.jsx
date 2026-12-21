@@ -5,8 +5,9 @@ const label = (id) => id[0].toUpperCase() + id.slice(1);
 export default function Nav({ initials, theme, onTheme }) {
   return (
     <header className="nav">
+      <style>{`.logo-img{object-fit:cover;background:#fff;padding:0;border:1px solid rgba(0,0,0,.12)}`}</style>
       <a className="brand" href="#home" aria-label="Portfolio, home">
-        <span className="monogram">{initials}</span>
+        <img className="monogram logo-img" src="/logo.png" alt={initials} />
         <span className="brand-name">PORTFOLIO</span>
       </a>
       <nav className="pill links" aria-label="Main">
